@@ -83,7 +83,7 @@ El archivo `docker-compose.yml` incluye PostgreSQL y la API, pero el servicio `a
 
 ## APK de demostración
 
-El botón «Descargar aplicación» lleva a `/descargar` y descarga `apps/admin/public/downloads/educa-lambayeque-demo.apk`. Es un APK de demostración firmado para depuración, no una versión de producción. El manifiesto solicita acceso a Internet, pero la demo usa datos ficticios locales y no necesita conectarse a una API.
+El botón «Descargar aplicación» lleva a `/descargar` y descarga `apps/admin/public/downloads/educa-lambayeque-demo.apk`. El APK de demostración se recompiló el 30 de noviembre de 2026 con los cambios visuales más recientes disponibles entonces. El archivo publicado en el repositorio coincide con la compilación de depuración de `apps/admin/android/app/build/outputs/apk/debug/app-debug.apk`. Sigue siendo una versión de depuración, no de producción, y usa datos ficticios locales; no se conecta a la API ni sincroniza datos con el panel o el landing.
 
 Para compilar la demo se necesitan Android SDK Platform 36, Build-Tools 36.0.0, Platform-Tools y JDK 21. El proyecto usa Gradle 8.14.3.
 
@@ -97,7 +97,7 @@ Set-Location apps\admin\android
 Set-Location ..\..\..
 ```
 
-El resultado está en `apps/admin/android/app/build/outputs/apk/debug/app-debug.apk`. Para actualizar la descarga web, sustituye explícitamente el APK publicado en `apps/admin/public/downloads/` por la nueva compilación de demostración y vuelve a desplegar la web. Cambiar el código fuente no actualiza automáticamente un APK ya compilado.
+El resultado está en `apps/admin/android/app/build/outputs/apk/debug/app-debug.apk`. Para actualizar la descarga web, sustituye explícitamente `apps/admin/public/downloads/educa-lambayeque-demo.apk` por la nueva compilación de demostración y vuelve a desplegar la web. Cambiar el código fuente no actualiza automáticamente un APK ya compilado ni el sitio web publicado.
 
 Para una distribución real habrá que completar la conexión móvil, comprobar el acceso a los datos autorizados y generar una versión de producción firmada. `apps/admin/.env.mobile.example` documenta variables previstas para esa integración, no una funcionalidad ya terminada.
 
